@@ -1,0 +1,49 @@
+<% layout("/layouts/boilerplate.ejs") -%>
+
+<%- include("../partials/header.ejs") %>
+
+<h2 class="my-3 mx-3"> Welcome to review page </h2>
+<div class="rows-10 offset-1" style="min-height:75vh">
+<form method="POST" action="/listings/<%=id%>/review" class="needs-validation" novalidate>
+ 
+	
+   <div class="cols my-4 mx-4">
+	<label for="comment"  class="form-label">Describe your exprience: </label>
+	<textarea name="review[comment]" id="comment" rows="5" cols="5" class="form-control" required></textarea>
+	<div class="invalid-feedback">Please describe about your review atleast in short.</div>
+   </div>
+
+   <div class="cols my-4 mx-4">
+	<label for="ratings"  class="form-label">Give us ratings: </label>
+
+
+
+    <fieldset class="starability-slot">
+      <input type="radio" id="no-rate" class="input-no-rate" name="review[ratings]" value="1" checked aria-label="No rating." />
+
+      <input type="radio" id="rate1" name="review[ratings]" value="1" />
+      <label for="rate1">1 star.</label>
+
+      <input type="radio" id="rate2" name="review[ratings]" value="2" />
+      <label for="rate2">2 stars.</label>
+
+      <input type="radio" id="rate3" name="review[ratings]" value="3" />
+      <label for="rate3">3 stars.</label>
+
+      <input type="radio" id="rate4" name="review[ratings]" value="4" />
+      <label for="rate4">4 stars.</label>
+
+      <input type="radio" id="rate5" name="review[ratings]" value="5" />
+      <label for="rate5">5 stars.</label>
+
+      <span class="starability-focus-ring"></span>
+    </fieldset>
+   </div>
+	
+	<button class="mx-4 btn btn-primary"  > Submit feedback </button>
+</form>
+</div>
+<%- include("../partials/footer.ejs") %>
+
+
+

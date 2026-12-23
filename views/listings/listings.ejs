@@ -1,0 +1,42 @@
+<% layout("/layouts/boilerplate.ejs") -%>
+
+  <%- include("../partials/header.ejs") %>
+	<%-include("../partials/success.ejs") %>
+  <div class="main">
+  <div class="category">
+
+		<a href="/listings/search?category=Alpine Chalet"> <i class="fa-solid fa-mountain-city"> <br> <p>Alpine Chalet </p> </i> </a>
+		<a href="/listings/search?category=Forest House"> <i class="fa-solid fa-tree-city"> <br> <p>Forest House </p> </i> </a>
+		<a href="/listings/search?category=Private Room"> <i class="fa-solid fa-person-booth"> <br> <p>Private Room</p> </i> </a>
+		<a href="/listings/search?category=Entire Room"> <i class="fa-solid fa-building"> <br> <p>Entire Room </p> </i> </a>
+		<a href="/listings/search?category=Villa"> <i class="fa-solid fa-mountain-city"> <br> <p>Villa</p> </i> </a>
+		<a href="/listings/search?category=Igloo House"> <i class="fa-solid fa-igloo"> <br> <p>Igloo House</p></i> </a>
+		<a href="/listings/search?category=Snowy"> <i class="fa-solid fa-snowflake"> <br> <p>Snowy</p> </i> </a>
+
+ 
+		<div class="border border-dark rounded" id="gst-container">
+		  <div class="form-check form-switch mb-0">
+		    <input class="form-check-input tax-toggels" type="checkbox" role="switch" id="switchCheckDefault">
+		    <label class="form-check-label" for="switchCheckDefault">Price With GST</label>
+		  </div>
+		</div>
+  </div>
+
+
+  <div class="container">
+  	<%for(data of datas){%>
+		<a href="/listings/<%=data._id%>/details" alt="content box">
+		<div class="items">
+			<img src="<%=data.image.url%>" alt="villa img">			
+			<p><%=data.location%> , <%=data.country%>.</p>
+			<p class="ex-GST"> </p> 
+			<p class="price">Price for 1/Nights <span id="gross_price">&#8377;<%= data.price.toLocaleString("en-IN")%>.</span></p>			
+		</div>
+		</a>
+	<%} %>
+  </div>
+  </div>
+  <%- include("../partials/footer.ejs") %>
+
+
+

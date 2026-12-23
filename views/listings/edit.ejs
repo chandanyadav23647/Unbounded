@@ -1,0 +1,76 @@
+<%- layout('layouts/boilerplate') %>
+<body style="background-color:#aaa;margin:auto;">
+     <%-include("../partials/header.ejs")%>
+    <form method="POST" action="/listings/<%=data._id%>?_method=PATCH" class="needs-validation" enctype="multipart/form-data" novalidate>
+<div class="row mt-3 mb-3">
+  <div class="col-10 offset-1">
+      <div class="forms-container">
+        <h2>Edit Your listings</h2>
+
+		<input name="Listings[_id]" value="<%=data._id%>" type="hidden">
+		<div class="mb-3 mt-3">
+        <label class="form-label" for="title">Enter title: </label>
+        <input class="form-control" type="text" name="Listings[title]" id="title" value="<%=data.title%>"  required/>
+		<div  class="invalid-feedback">Please enter valid title.</div>
+        </div>
+
+		<div class="mb-3 mt-3">
+        <label class="form-label" for="desc">Enter Description: </label>
+		<textarea class="form-control" type="text" name="Listings[description]" rows="5" cols="50" required><%=data.description%></textarea>
+		<div  class="invalid-feedback">Please enter short description.</div>
+        </div>
+
+		<div class="mb-3 mt-3">
+        <label class="form-label" for="price">Enter Price/Rent: </label>
+        <input class="form-control" type="number" name="Listings[price]" id="price" value="<%=data.price%>"  required/>
+		<div  class="invalid-feedback">Please enter valid price.</div>
+        </div>
+
+		<div class="mb-3 mt-3">
+		<label for="category" class="form-label">Category of listings:</label>
+        <select class="form-select" aria-label="Type of listings" id="category" name="Listings[category]" required>
+            <option value="Villa" selected>Select Types of Listings</option>
+            <option  value="Alpine Chalet">Alpine Chalet</option>
+            <option  value="Forest House">Forest House</option>
+            <option  value="Private Room">Private Room</option>
+            <option  value="Entire Room">Entire Room</option>
+            <option  value="Villa">Villa</option>
+            <option  value="Igloo House">Igloo House</option>
+            <option  value="Snowy">Snowy</option>
+        </select>
+        <div style="color:red;font-weight:600;">Note if you doesn't selected category default value it get selected as 'VILLA'.</div>
+        </div>
+
+		<div class="mb-3 mt-3">
+        <label class="form-label" for="location">Enter location: </label>
+        <input class="form-control" type="text" name="Listings[location]" id="location" value="<%=data.location%>"  required/>
+		<div  class="invalid-feedback">Please enter valid location.</div>
+        </div>
+
+		<div class="mb-3 mt-3">		
+        <label class="form-label" for="country">Enter country: </label>
+        <input class="form-control" type="text" name="Listings[country]" id="country" value="<%=data.country%>" required/>
+		<div  class="invalid-feedback">Please enter valid country name.</div>
+        </div>
+
+		<div class="mb-3 mt-3">	
+		<label>Image which get replace:</label>
+	    <br>  
+		<img src="<%=image%>" id="edit-img" alt="old listing image" />
+	    <br>  	    <br>  
+       <label  for="image" > Upload new listing image: </label> 
+		<input id="image" type="file" name="image"/>
+        </div>
+
+		<div class="mb-3 mt-3">
+        <button>Make Changes</button>
+        </div>
+
+      </div>
+   </div>
+</div>
+
+    </form>
+    <%-include("../partials/footer.ejs")%>
+</body>
+		

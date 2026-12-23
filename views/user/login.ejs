@@ -1,0 +1,38 @@
+<% layout("/layouts/boilerplate.ejs") %>
+
+<%- include("../partials/header.ejs") %>
+<%- include("../partials/success.ejs")%>
+
+
+<div class="login-container" style="margin-top:4rem;">
+	<div id="login-box">
+	<div class="login-content">
+    <form method="POST" action="/login" class="needs-validation" novalidate>
+		<span class="brand-logo"> <i class="fa-brands fa-studiovinari"></i> </span>
+		<div class="login-item">
+        <label for="username" class="form-label">Username: </label>
+        <input type="text" name="username" id="username" class="form-control" required/>
+		<div class="invalid-feedback">Please enter valid credientials details.</div>
+		</div>
+
+		<div class="login-item">
+        <label for="password" class="form-label" >Password: </label>
+
+        <div class="input-wrapper">
+	        <input type="password" name="password" class="form-control" id="password" required/>
+	        <i class="fa-solid fa-eye-slash"></i><i class="fa-solid fa-eye"></i>
+		</div>
+
+		<div class="invalid-feedback">Please enter valid credientials details.</div>
+		</div>
+
+        <button type="submit" class="btn btn-success"> login </button>
+    </form>
+	</div>  
+	
+	<div id="bg-logo"><i class="fa-brands fa-studiovinari"></i></div>
+	</div>
+</div>
+
+
+<%- include("../partials/footer.ejs") %>

@@ -1,0 +1,68 @@
+<nav class="navbar navbar-expand-md navbar-light bg-light border-bottom sticky-top pd-5">
+  <div class="container-fluid" id="nav-container">
+    <!-- Brand / Logo -->
+    <a class="navbar-brand" href="/listings"><i class="fa-brands fa-studiovinari nav-logo"></i></a>
+
+
+
+    <!-- Collapsible Links -->
+    <div class="collapse navbar-collapse" id="mainNavbar">
+      <ul class="navbar-nav  mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link active playfair-display-brand" href="/listings">Unbounded</a>
+        </li>
+
+      </ul>
+    </div>
+
+	<div id="search-container">
+		<div class="search-box">
+			<input id="search-input" placeholder="Search destinations"/>
+			<button type="button"> <i class="fa-solid fa-magnifying-glass"></i> Search </button>
+		</div>
+	</div>
+	<button type="button" id="nav-btn"><span> <i class="fa-solid fa-bars"></i> </span> </button>
+	<div class="slider">
+		<div class="slider-content">
+					    <a  class="slider-a" href="/listings/new">Airbnb your place</a>
+					  
+					  <%if(!currentUser){%>
+					 
+					    <a  class="slider-a" href="/signup">sign-up</a>
+					  
+					  
+					    <a  class="slider-a"  href="/login">login</a>
+					  
+	  				<%}%>
+					<%if(currentUser){%>
+					 
+					    <a class="slider-a" href="/logout">logout</a>
+					  
+	  				<%}%>							
+		</div>
+	</div>
+		<button type="button" id="close-btn"><span> <i class="fa-solid fa-x"></i> </span> </button>
+<div class="large-screen">
+	<div class="collapse navbar-collapse large-screen-btns" id="mainNavbar">
+      <ul >
+        <li class="nav-item">
+          <a class="nav-link active" href="/listings/new">Airbnb your place</a>
+        </li>
+        <%if(!currentUser){%>
+        <li class="nav-item">
+          <a class="nav-link active" id="signup-btn" href="/signup">sign-up</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" id="login-btn" href="/login">login</a>
+        </li>
+	  <%}%>
+      <%if(currentUser){%>
+        <li class="nav-item">
+          <a class="nav-link active" id="logout-btn" href="/logout">logout</a>
+        </li>
+	  <%}%>
+      </ul>
+    </div>
+</div>
+  </div>
+</nav>

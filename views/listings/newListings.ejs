@@ -1,0 +1,68 @@
+<% layout("/layouts/boilerplate.ejs") %>
+
+<%- include("../partials/header.ejs") %>
+<hr>
+
+<div class="row mt-3">
+  <div class="col-8 offset-2">
+    <h2>Add Your Place</h2>
+    <form method="POST" action="/listings" class="needs-validation" enctype="multipart/form-data" novalidate>
+
+      <div class="mb-3">
+        <label for="title" class="form-label">Enter title:</label>
+        <input type="text" name="Listings[title]" id="title" class="form-control" placeholder="Enter your resident type/name as title..." required />
+        <div class="invalid-feedback">Please enter a title.</div>
+      </div>
+
+      <div class="mb-3">
+        <label for="desc" class="form-label">Enter Description:</label>
+        <textarea name="Listings[description]" id="desc" rows="5" class="form-control" placeholder="Enter description..." required></textarea>
+        <div class="invalid-feedback">Please enter a short description.</div>
+      </div>
+
+      <div class="mb-3">
+        <label for="price" class="form-label">Enter Price/Rent:</label>
+        <input  name="Listings[price]" id="price" class="form-control" type="number" required />
+        <div class="invalid-feedback">Please enter a valid price.</div>
+      </div>
+      <div class="mb-3">
+        <label for="category" class="form-label">Category of listings:</label>	
+		<select class="form-select" aria-label="Type of listings" id="category" name="Listings[category]" required>
+  			<option value="Villa" selected>Select Types of Listings</option>
+  			<option  value="Alpine Chalet">Alpine Chalet</option>
+  			<option  value="Forest House">Forest House</option>
+  			<option  value="Private Room">Private Room</option>
+  			<option  value="Entire Room">Entire Room</option>
+  			<option  value="Villa">Villa</option>
+  			<option  value="Igloo House">Igloo House</option>
+  			<option  value="Snowy">Snowy</option>
+		</select>
+        <div class="valid-feedback">Note if you doesn't selected category default value it get selected as 'VILLA'.</div>
+      </div>
+
+      <div class="mb-3">
+        <label for="location" class="form-label">Enter location:</label>
+        <input type="text" name="Listings[location]" id="location" class="form-control" required />
+        <div class="invalid-feedback">Location should be valid.</div>
+      </div>
+
+      <div class="mb-3">
+        <label for="country" class="form-label">Enter country:</label>
+        <input type="text" name="Listings[country]" id="country" class="form-control" required />
+        <div class="invalid-feedback">Country name should be valid.</div>
+      </div>
+
+
+
+      <div class="mb-3">
+        <label for="image" class="form-label">uploads your property image:</label>
+        <input type="file" id="image" name="Listings[image]" class="form-control" placeholder="Enter URL link of property.." required/>
+        <div class="invalid-feedback">Requested to attach listings image.</div>
+      </div>
+      <button type="submit" class="btn btn-dark mb-3">Add New Listing</button>
+    </form>
+  </div>
+</div>
+
+<%- include("../partials/footer.ejs") %>
+

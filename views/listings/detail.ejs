@@ -1,0 +1,68 @@
+<%- layout('layouts/boilerplate') %>
+<body style="width:100vw;height:100vh;">
+	<%-include("../partials/header.ejs") %>
+		<%- include("../partials/success.ejs")%>
+        <div class="detail-container">
+            <h1><%=data.title%>.</h1>
+            <img src="<%=data.image.url%>" alt="villa img">
+
+
+			<h3 class="user"><span class="avtar_letter">Good</span> Owned By: @<%=data.owner.username%>.</h3>
+
+            <h5><%=data.description%>.</h5>
+
+            <h5>&#8377;<%=data.price.toLocaleString("en-IN")%>/night.</h5>
+
+            <p><%=data.location%></p>
+		
+			<p> <%=data.country%>.</p>
+		
+
+			<div class="detail-btns">
+			<% if(currentUser && currentUser._id.equals(data.owner._id) ){%>
+			<form method="GET" action="/listings/<%=data._id%>">	
+			<button class="btn btn-success"> Edit </button>
+			</form>
+
+<form method="POST" action="/listings/<%=data._id%>?_method=DELETE" onsubmit="return confirm('Are you sure you  want to delete this listing?');"> 
+
+			<button  class="btn btn-danger"> Delete </button>
+			</form>
+			<%}%>
+			<%if(currentUser){%>
+			<form method="GET" action="/listings/<%=data._id%>/review">	
+			<button  class="btn btn-primary"> Add review </button>
+			</form>
+			<%}%>
+			</div>
+			<hr>
+			<% if(data.review && data.review.length>0){%>
+			<h3> All reviews </h3>
+			  <%for(rev of data.review){%>
+				<div class="card ">
+				  <h5 class="card-header rev_name"><span class="rev_avtar style="margin-right:1rem;border:1px solid grey;"></span> <%=rev.author.username%> </h5>
+				  <div class="card-body">
+		   	  	      <h5 class="card-title">Description: <%=rev.comment%></h5>
+					  <p class="starability-result card-text" data-rating="<%=rev.ratings%>"></p>
+					  <%if(currentUser && rev.author._id.equals(currentUser._id)){%> 
+						<form method="POST" action="/listings/<%=data._id%>/review/<%=rev._id%>?_method=DELETE">
+							<button class="btn btn-danger">Delete review </button>
+						</form>			
+					  <%}%>
+   				  
+  	    		  </div>									
+			    </div>
+			  <%}%>
+	   <hr>
+			<%}%>
+	   		<h3> Location of listings. </h3>
+	   <div id="map" data-token='<%=process.env.MAP_TOKEN%>' 
+			data-loc='<%- JSON.stringify(data.geometry || {coordinates:[77.2090, 28.6139]}) %>'
+			data-title='<%=data.title%>'> 
+      </div>
+
+
+	   </div> 	
+	<%-include("../partials/footer.ejs") %>
+</body>
+</html>
