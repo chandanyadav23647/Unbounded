@@ -91,6 +91,9 @@ app.use("/listings",listingRouter);
 app.use("/listings/:id/review",reviewRouter);
 app.use("/",userRouter);
 // app.use("/login",userRouter);
+app.get("/health", (req, res) => {
+	  res.status(200).json({ status: "OK" });
+});
 
 
 
